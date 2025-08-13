@@ -1,9 +1,12 @@
 import React, { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { ThemeContext } from "../context/ThemeContext";
+import "../styles.css"; // ✅ Import styles
 
 export default function Register() {
   const { registerUser, successMessage } = useContext(AuthContext);
+  const { isDarkMode } = useContext(ThemeContext);
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -43,12 +46,11 @@ export default function Register() {
         return;
       }
 
-      // ✅ Always store new users as non-admin
-      const newUser = { 
-        email, 
-        username, 
-        password, 
-        isAdmin: false 
+      const newUser = {
+        email,
+        username,
+        password,
+        isAdmin: false,
       };
 
       const postRes = await fetch("http://localhost:5001/users", {
@@ -68,16 +70,14 @@ export default function Register() {
   };
 
   return (
-    <div className="auth-container">
+    <div className={`auth-container ${isDarkMode ? "dark" : "light"}`}>
       <h2 className="auth-title">Register</h2>
+
       {error && <p className="auth-error">{error}</p>}
-      {successMessage && (
-        <p style={{ color: "green", textAlign: "center" }}>{successMessage}</p>
-      )}
+      {successMessage && <p className="auth-success">{successMessage}</p>}
 
       <form className="auth-form" onSubmit={handleSubmit}>
         <input
-          className="auth-input"
           type="email"
           placeholder="Email"
           value={email}
@@ -85,7 +85,6 @@ export default function Register() {
           autoComplete="email"
         />
         <input
-          className="auth-input"
           type="text"
           placeholder="Username"
           value={username}
@@ -93,16 +92,13 @@ export default function Register() {
           autoComplete="username"
         />
         <input
-          className="auth-input"
           type="password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="new-password"
         />
-        <button className="auth-btn" type="submit">
-          Register
-        </button>
+        <button type="submit">Register</button>
       </form>
 
       <p className="auth-footer-text">

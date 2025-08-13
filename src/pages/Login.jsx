@@ -1,9 +1,12 @@
 import React, { useState, useContext } from "react";
 import { useNavigate, Link } from "react-router-dom";
 import { AuthContext } from "../context/AuthContext";
+import { ThemeContext } from "../context/ThemeContext";
+import "../styles.css"; 
 
 export default function Login() {
   const { loginUser, successMessage } = useContext(AuthContext);
+  const { isDarkMode } = useContext(ThemeContext);
   const navigate = useNavigate();
 
   const [email, setEmail] = useState("");
@@ -35,7 +38,6 @@ export default function Login() {
       }
 
       const user = users[0];
-
       if (user.password !== password) {
         setError("Incorrect password.");
         return;
@@ -50,16 +52,14 @@ export default function Login() {
   };
 
   return (
-    <div className="auth-container">
+    <div className={`auth-container ${isDarkMode ? "dark" : "light"}`}>
       <h2 className="auth-title">Login</h2>
+
       {error && <p className="auth-error">{error}</p>}
-      {successMessage && (
-        <p style={{ color: "green", textAlign: "center" }}>{successMessage}</p>
-      )}
+      {successMessage && <p className="auth-success">{successMessage}</p>}
 
       <form className="auth-form" onSubmit={handleSubmit}>
         <input
-          className="auth-input"
           type="email"
           placeholder="Email"
           value={email}
@@ -67,16 +67,13 @@ export default function Login() {
           autoComplete="email"
         />
         <input
-          className="auth-input"
           type="password"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
           autoComplete="current-password"
         />
-        <button className="auth-btn" type="submit">
-          Login
-        </button>
+        <button type="submit">Login</button>
       </form>
 
       <p className="auth-footer-text">
