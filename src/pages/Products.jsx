@@ -1,12 +1,24 @@
 import React, { useEffect, useState, useContext } from "react";
 import { Link } from "react-router-dom";
-import { CartContext } from "../context/CartContext";  // import cart context
-import { FaShoppingCart } from "react-icons/fa";        // import cart icon
+import { CartContext } from "../context/CartContext";
+import { ThemeContext } from "../context/ThemeContext";
+import "../styles.css"; 
 
 export default function Products() {
   const [products, setProducts] = useState([]);
   const [favorites, setFavorites] = useState([]);
-  const { addToCart } = useContext(CartContext);       // get addToCart from context
+  const { addToCart } = useContext(CartContext);
+  const { isDarkMode } = useContext(ThemeContext);
+
+  const localImages = [
+    "/skin toner.jpg",
+    "/moisturizer.jpg",
+    "/cleanser.jpg",
+    "/sunscreen.jpg",
+    "/LipTreatment.jpg",
+    "/micellar water.jpg",
+    "/ClayMask.jpg"
+  ];
 
   useEffect(() => {
     fetch("http://localhost:5001/products")
@@ -32,22 +44,26 @@ export default function Products() {
   };
 
   if (products.length === 0) {
-    return <p>Loading products...</p>;
+    return <p style={{ textAlign: "center" }}>Loading products...</p>;
   }
 
   return (
-    <div className="products-container">
-      {products.map((product) => {
+    <div className={`products-container ${isDarkMode ? "dark" : "light"}`}>
+      {products.map((product, index) => {
         const isFav = favorites.some((item) => item.id === product.id);
         return (
           <div className="product-card" key={product.id}>
-            <img src={product.image} alt={product.name} className="product-img" />
+            <img
+              src={localImages[index] || "/default.jpg"}
+              alt={product.name}
+              className="product-img"
+            />
             <h3>{product.name}</h3>
             <p>{product.price} EGP</p>
-<Link to={`/products/${product.id}`} className="details-btn">
-  View Details
-</Link>
 
+            <Link to={`/products/${product.id}`} className="details-btn">
+              View Details
+            </Link>
 
             <button
               className={`fav-btn ${isFav ? "active" : ""}`}
@@ -55,9 +71,6 @@ export default function Products() {
             >
               {isFav ? "💔 Remove Favorite" : "❤️ Add Favorite"}
             </button>
-
-            
-          
           </div>
         );
       })}

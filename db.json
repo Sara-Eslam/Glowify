@@ -26,20 +26,20 @@
     },
     {
       "id": "f2c3",
-      "name": "Face Cream",
-      "price": 50,
-      "description": "Face Cream"
+      "name": "Lip Treatment",
+      "price": 250,
+      "description": "Lip Treatment"
     },
     {
       "id": "0634",
-      "name": "Sunscreen",
-      "price": 250,
-      "description": "Sunscreen"
+      "name": "Micellar Water",
+      "price": 300,
+      "description": "Micellar Water"
     },
     {
       "id": "0162",
       "name": "Clay Mask",
-      "price": 80,
+      "price": 180,
       "description": "clay mask"
     }
   ],
@@ -69,6 +69,20 @@
       "id": "ae1b",
       "email": "mariam@gamil.com",
       "username": "mariam",
+      "password": "1111****",
+      "isAdmin": false
+    },
+    {
+      "id": "62b1",
+      "email": "mariiam@gmail.com",
+      "username": "maryam",
+      "password": "maryam1234@",
+      "isAdmin": false
+    },
+    {
+      "id": "47c2",
+      "email": "nour@gmail.com",
+      "username": "nour",
       "password": "1111****",
       "isAdmin": false
     }
